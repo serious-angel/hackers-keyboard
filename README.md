@@ -2,7 +2,7 @@
 
 This is a fork of the original hacker's keyboard by Klaus Weidner. The original had fallen behind on evolution Android evolution, and was not even compilable any more in today's environments. I took it upon myself to bring it up to Sdk 37 level (Android 17), and got dictionaries working again.
 
-Since end of November 2026, my fork is available on F-Droid as [Son of hacker's keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)
+Since end of November 2026, my fork is available on F-Droid as [Hacker's Keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)
 
 [Releases here](../../releases)
 
@@ -25,7 +25,7 @@ Serbian (Српски), Slovak (Slovenčina), Slovenian
 Latinoamérica), Swedish (Svenska), Tamil (தமிழ்), Thai (ไทย), Turkish (Türkçe),
 and Ukrainian (українська мова).
 
-To install, get **[Son of Hacker's Keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)**
+To install, get **[Hacker's Keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)**
 from F-Droid, plus [dictionary packs for AnySoftKeyboard](https://anysoftkeyboard.github.io/languages/). English is not available there, probably because English in built into AnysoftKeyboard, and thus it doesn't need any external dictionary for it. Fortunately, you can still find an older version at [Apkpure](https://apkpure.com/english-for-anysoftkeyboard/com.anysoftkeyboard.languagepack.mirfatif.english).
 
 ## Additional resources ##

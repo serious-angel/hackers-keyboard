@@ -21,9 +21,9 @@
 	   xmlns:tools="http://schemas.android.com/tools"
 	   >
     <!-- Title for Latin keyboard  -->
-    <string name="english_ime_name">Son of Hacker\'s Keyboard</string>
+    <string name="english_ime_name">Hacker\'s Keyboard</string>
     <!-- Title for Latin keyboard settings activity / dialog -->
-    <string name="english_ime_settings">Settings for Son of Hacker\'s Keyboard</string>
+    <string name="english_ime_settings">Settings for Hacker\'s Keyboard</string>
     <!-- Title for Latin keyboard input options dialog -->
     <string name="english_ime_input_options">Input options</string>
 
@@ -436,19 +436,19 @@
     <string name="main_setup_test">Type here to test</string>
     <string name="main_body"><Data>
       <![CDATA["
-        <h2>Enabling Son of Hacker's Keyboard</h2>
+        <h2>Enabling Hacker's Keyboard</h2>
 
-        <p><i>Son of Hacker's Keyboard</i> provides a new Android input method. It is <b>disabled by default</b>, and for security reasons Android doesn't allow programs to change input method settings. Please follow the following steps to activate it.<p>
+        <p><i>Hacker's Keyboard</i> provides a new Android input method. It is <b>disabled by default</b>, and for security reasons Android doesn't allow programs to change input method settings. Please follow the following steps to activate it.<p>
 
         <h3>Add the keyboard to the system's input method list:</h3>
           <p>&#8226; Open the system input settings configuration by pressing the <b>Enable Keyboard</b> button above.</p>
-          <p>&#8226; Find <i>Son of Hacker's Keyboard</i> in the input method list, tap the checkmark to switch it on.</p>
+          <p>&#8226; Find <i>Hacker's Keyboard</i> in the input method list, tap the checkmark to switch it on.</p>
           <p>&#8226; Acknowledge the warning shown by the system. The system always shows this message when enabling a third-party input method.</p>
           <p>&#8226; Press the <i>Back</i> button to return to this page.</p>
 
         <h3>Choose the currently active input method:</h3>
           <p>&#8226; Press the <b>Set input method</b> button above.</p>
-          <p>&#8226; Select <i>Son of Hacker's Keyboard</i> from the list.</p>
+          <p>&#8226; Select <i>Hacker's Keyboard</i> from the list.</p>
 
         <h3>Optional: Select input languages:</h3>
           <p>&#8226; Press the <b>Input languages</b> button above to select which keyboard layouts you want to use. You <b>must</b> configure this if you want to use a language or layout other than the one corresponding to your system's default language.</p>
@@ -456,7 +456,7 @@
           <p>&#8226; When typing, slide the space bar horizontally to switch between selected layouts.
 
         <h3>Optional: Install completion dictionary packages:</h3>
-          <p>&#8226; Son of Hacker's keyboard is compatible with <a href="https://anysoftkeyboard.github.io/languages/">AnysoftKeyboard's
+          <p>&#8226; Hacker's Keyboard is compatible with <a href="https://anysoftkeyboard.github.io/languages/">AnysoftKeyboard's
           dictionaries</a> (compatible API), which you find easily on
           F-Droid, except for an English dictionary. Probably because
           English in built into AnysoftKeyboard, and thus it doesn't
@@ -483,7 +483,7 @@
     <string name="seek_pref_0">0%</string>
     <string name="seek_pref_val">x%</string>
     <string name="seek_pref_max">100%</string>
-    <string name="notification_channel_name">Son of Hacker\'s Keyboard</string>
-    <string name="notification_channel_description">Son of Hacker\'s Keyboard</string>
+    <string name="notification_channel_name">Hacker\'s Keyboard</string>
+    <string name="notification_channel_description">Hacker\'s Keyboard</string>
     <string name="notification_action_settings">Settings</string>
 </resources>

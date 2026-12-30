@@ -1,1 +1,1 @@
-Fils du clavier du hacker: un clavier de type PC, compagnon idéal pour Termux!
+Hacker's Keyboard: un clavier de type PC, compagnon idéal pour Termux!
