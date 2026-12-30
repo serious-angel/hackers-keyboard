@@ -1,8 +1,19 @@
 ## Status of this fork ##
 
-This is a fork of the original hacker's keyboard by Klaus Weidner. The original had fallen behind on evolution Android evolution, and was not even compilable any more in today's environments. I took it upon myself to bring it up to Sdk 37 level (Android 17), and got dictionaries working again.
+This is a fork of the original [Hacker's Keyboard](https://github.com/klausw/hackerskeyboard) by Klaus Weidner, updated to build and run on current Android versions. It installs as a separate app (`org.serious_angel.hackers_keyboard`), so it does not replace other builds of Hacker's Keyboard.
 
-Since end of November 2026, my fork is available on F-Droid as [Hacker's Keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)
+Main changes from the original:
+
+* Builds with current tools and targets SDK 37 (Android 17)
+* Completion dictionaries work again, using AnySoftKeyboard's dictionary packs
+* Export and import of settings
+* Fixed gestures and sliding keys, and a "paste" gesture action
+* Compose sequences for function keys and smileys, and Compose and circle keys in the compact layout (long-press Tab)
+* Symbolic labels for Home, End and Del in the extension row
+* Ice Cream Sandwich (orange) theme
+* Settings to hide the Tab key and the smiley key on the Space row
+* Voice input removed, as it relied on a binary library
+* Docker build environment, see [docker/README.md](docker/README.md)
 
 [Releases here](../../releases)
 
@@ -25,17 +36,17 @@ Serbian (Српски), Slovak (Slovenčina), Slovenian
 Latinoamérica), Swedish (Svenska), Tamil (தமிழ்), Thai (ไทย), Turkish (Türkçe),
 and Ukrainian (українська мова).
 
-To install, get **[Hacker's Keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)**
-from F-Droid, plus [dictionary packs for AnySoftKeyboard](https://anysoftkeyboard.github.io/languages/). English is not available there, probably because English is built into AnysoftKeyboard, and thus it doesn't need any external dictionary for it. Fortunately, you can still find an older version at [Apkpure](https://apkpure.com/english-for-anysoftkeyboard/com.anysoftkeyboard.languagepack.mirfatif.english).
+To install, get **[Hacker's Keyboard](../../releases)**
+from the releases page, plus [dictionary packs for AnySoftKeyboard](https://anysoftkeyboard.github.io/languages/). English is not available there, probably because English is built into AnysoftKeyboard, and thus it doesn't need any external dictionary for it. Fortunately, you can still find an older version at [Apkpure](https://apkpure.com/english-for-anysoftkeyboard/com.anysoftkeyboard.languagepack.mirfatif.english).
 
 ## Additional resources ##
 
 See the **[Release Notes](../../releases)** for changes in this version.
 
-Having problems? See the **[User's Guide](../../wiki/UsersGuide)** and **[FAQ](../../wiki/FrequentlyAskedQuestions)**, and check the [issue tracker](../../issues/) for known bugs or filing new ones. (For the moment the wiki resources still point to the original software, this will change soon)
+Having problems? See the **[User's Guide](https://github.com/klausw/hackerskeyboard/wiki/UsersGuide)** and **[FAQ](https://github.com/klausw/hackerskeyboard/wiki/FrequentlyAskedQuestions)** of the original project, and check the [issue tracker](../../issues/) for known bugs or filing new ones.
 
 Comments, requests, or contributions? Join the [discussion group](../../discussions/).
 
-Application developers: see [the page about keyboard support in applications](../../wiki/KeyboardSupportInApplications) if you want to enable the additional keys in your Android application, the same method also works for hardware USB or Bluetooth keyboards.
+Application developers: see [the page about keyboard support in applications](https://github.com/klausw/hackerskeyboard/wiki/KeyboardSupportInApplications) if you want to enable the additional keys in your Android application, the same method also works for hardware USB or Bluetooth keyboards.
 
 ![hk-5row-en-s.png](hk-5row-en-s.png)
