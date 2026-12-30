@@ -33,4 +33,5 @@
         latin:keyBackground="@drawable/btn_keyboard_key_ics_orange"
         latin:keyTextStyle="bold"
         latin:keyHintColor="#FFCCCCCC"
+        latin:keyTextColorPressed="@color/key_text_color_pressed_ics_orange"
         />

@@ -178,6 +178,8 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
     private float mKeyTextSize;
     private float mLabelScale = 1.0f;
     private int mKeyTextColor;
+    private int mKeyTextColorPressed;
+    private boolean mHasKeyTextColorPressed;
     private int mKeyHintColor;
     private int mKeyCursorColor;
     private boolean mInvertSymbols;
@@ -506,6 +508,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
                 } else if(attr == R.styleable.LatinKeyboardBaseView_keyTextColor) {
                     mKeyTextColor = a.getColor(attr, 0xFF000000);
+
+                } else if(attr == R.styleable.LatinKeyboardBaseView_keyTextColorPressed) {
+                    mKeyTextColorPressed = a.getColor(attr, 0xFF000000);
+                    mHasKeyTextColorPressed = true;
 
                 } else if(attr == R.styleable.LatinKeyboardBaseView_keyHintColor) {
                     mKeyHintColor = a.getColor(attr, 0xFFBBBBBB);
@@ -936,7 +942,6 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
         final Paint paint = mPaint;
         final Paint paintHint = mPaintHint;
-        paintHint.setColor(mKeyHintColor);
         final Drawable keyBackground = mKeyBackground;
         final Rect clipRegion = mClipRegion;
         final Rect padding = mPadding;
@@ -956,6 +961,9 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
             shadowColorFilter = new PorterDuffColorFilter(
                     mShadowColor, PorterDuff.Mode.SRC_ATOP);
         }
+        final ColorFilter pressedIconColorFilter = mHasKeyTextColorPressed
+                ? new PorterDuffColorFilter(mKeyTextColorPressed, PorterDuff.Mode.SRC_ATOP)
+                : null;
 
         boolean drawSingleKey = false;
         if (invalidKey != null && canvas.getClipBounds(clipRegion)) {
@@ -1001,7 +1009,14 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 continue;
             }
             keysDrawn++;
-            paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
+            final boolean usePressedColor = key.pressed && mHasKeyTextColorPressed;
+            if (usePressedColor) {
+                paint.setColor(mKeyTextColorPressed);
+                paintHint.setColor(mKeyTextColorPressed);
+            } else {
+                paint.setColor(key.isCursor ? mKeyCursorColor : mKeyTextColor);
+                paintHint.setColor(mKeyHintColor);
+            }
 
             int[] drawableState = key.getCurrentDrawableState();
             keyBackground.setState(drawableState);
@@ -1048,8 +1063,10 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
                 final int labelHeight = getLabelHeight(paint, labelSize);
 
-                // Draw a drop shadow for the text
-                paint.setShadowLayer(mShadowRadius, 0, 0, mShadowColor);
+                // Draw a drop shadow for the text, but not for labels in mKeyTextColorPressed
+                if (!usePressedColor) {
+                    paint.setShadowLayer(mShadowRadius, 0, 0, mShadowColor);
+                }
 
                 // Draw hint label (if present) behind the main key
                 String hint = key.getHintLabel(showHints7Bit(), showHintsAll());
@@ -1132,7 +1149,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 canvas.translate(drawableX, drawableY);
                 icon.setBounds(0, 0, drawableWidth, drawableHeight);
 
-                if (iconColorFilter != null) {
+                if (usePressedColor) {
+                    icon.setColorFilter(pressedIconColorFilter);
+                    icon.draw(canvas);
+                    icon.setColorFilter(null);
+                } else if (iconColorFilter != null) {
                     // Re-color the icon to match the theme, and draw a shadow for it manually.
                     //
                     // This doesn't seem to look quite right, possibly a problem with using

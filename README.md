@@ -10,7 +10,7 @@ Main changes from the original:
 * Fixed gestures and sliding keys, and a "paste" gesture action
 * Compose sequences for function keys and smileys, and Compose and circle keys in the compact layout (long-press Tab)
 * Symbolic labels for Home, End and Del in the extension row
-* Ice Cream Sandwich (orange) theme
+* Ice Cream Sandwich (orange) theme, used by default
 * Settings to hide the Tab key and the smiley key on the Space row
 * Voice input removed, as it relied on a binary library
 * Docker build environment, see [docker/README.md](docker/README.md)
