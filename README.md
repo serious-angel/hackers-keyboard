@@ -39,6 +39,16 @@ and Ukrainian (українська мова).
 To install, get **[Hacker's Keyboard](../../releases)**
 from the releases page, plus [dictionary packs for AnySoftKeyboard](https://anysoftkeyboard.github.io/languages/). English is not available there, probably because English is built into AnysoftKeyboard, and thus it doesn't need any external dictionary for it. Fortunately, you can still find an older version at [Apkpure](https://apkpure.com/english-for-anysoftkeyboard/com.anysoftkeyboard.languagepack.mirfatif.english).
 
+## Building ##
+
+Only [Docker](https://docs.docker.com/get-docker/) is needed, as the build runs in a container with a pinned JDK, Android SDK and NDK.
+
+1. Clone this repository and change into its directory.
+2. Build a debug APK with `docker/build.sh`. The first run builds the container image, which takes a while.
+3. Install `app/build/outputs/apk/debug/app-debug.apk` on the device, for example with `adb install`.
+
+For a signed release APK (`docker/build.sh assembleRelease`) and other details, see [docker/README.md](docker/README.md).
+
 ## Additional resources ##
 
 See the **[Release Notes](../../releases)** for changes in this version.
