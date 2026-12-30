@@ -32,9 +32,5 @@
             hackkbd:codes="@integer/key_settings"
             hackkbd:keyIcon="@drawable/sym_keyboard_settings"
             hackkbd:keyEdgeFlags="left" />
-        <Key
-            hackkbd:codes="@integer/key_voice"
-            hackkbd:keyIcon="@drawable/sym_keyboard_mic"
-            hackkbd:keyEdgeFlags="right" />
     </Row>
 </Keyboard>

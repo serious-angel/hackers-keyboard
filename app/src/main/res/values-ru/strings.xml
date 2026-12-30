@@ -96,23 +96,6 @@
     <!-- Label on button when an error occurs -->
     <string name="ok">ОК</string>
 
-    <!-- Preferences item for enabling speech input -->
-    <string name="voice_input">Голосовой ввод</string>
-
-    <!-- Array of Voice Input modes -->
-    <string-array name="voice_input_modes">
-        <item>На основной клавиатуре</item>
-        <item>На клавиатуре символов</item>
-        <item>Выключен</item>
-    </string-array>
-
-    <!-- Array of Voice Input modes summary -->
-    <string-array name="voice_input_modes_summary">
-        <item>Микрофон на основной клавиатуре</item>
-        <item>Микрофон на клавиатуре символов</item>
-        <item>Отключен</item>
-    </string-array>
-
     <!-- popular web domains for the locale - most popular, displayed on the keyboard -->
     <!-- popular web domains for the locale - item 1, displayed in the popup -->
     <string name="popular_domain_1">.ru</string>
@@ -280,7 +263,6 @@
         <item>Вкл/Выкл верхний ряд</item>
         <item>Запустить настройки</item>
         <item>Вкл/Выкл варианты</item>
-        <item>Голосовой ввод</item>
         <item>Сменить текущий режим</item>
         <item>Увеличить высоту</item>
         <item>Уменьшить высоту</item>

@@ -49,7 +49,6 @@ public class LatinKeyboardView extends LatinKeyboardBaseView {
 	// since they conflict with existing KeyEvent keycodes.
     static final int KEYCODE_OPTIONS = -100;
     static final int KEYCODE_OPTIONS_LONGPRESS = -101;
-    static final int KEYCODE_VOICE = -102;
     static final int KEYCODE_F1 = -103;
     static final int KEYCODE_NEXT_LANGUAGE = -104;
     static final int KEYCODE_PREV_LANGUAGE = -105;

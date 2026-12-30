@@ -1537,7 +1537,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
 
     private boolean shouldDrawLabelAndIcon(Key key) {
         // isNumberAtEdgeOfPopupChars(key) ||
-        return isNonMicLatinF1Key(key)
+        return isLabeledLatinF1Key(key)
                 || LatinKeyboard.hasPuncOrSmileysPopup(key);
     }
 
@@ -1549,7 +1549,7 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         return (mKeyboard instanceof LatinKeyboard) && ((LatinKeyboard)mKeyboard).isF1Key(key);
     }
 
-    private boolean isNonMicLatinF1Key(Key key) {
+    private boolean isLabeledLatinF1Key(Key key) {
         return isLatinF1Key(key) && key.label != null;
     }
 
