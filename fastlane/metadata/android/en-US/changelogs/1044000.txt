@@ -1,0 +1,4 @@
+- MAIN (!) Added new settings to hide the dear "Tab" key (in "browser" fields) and "smiley" key (in "message" fields) on the dear Space row!;
+- Removed the non-functional "Voice input" key and its setting;
+- Added new "Orange" theme based on existing "Blue" Ice Cream Sandwich theme, and set it as default;
+- Renamed back to "Hacker's Keyboard", with its own application ID ("org.serious_angel.hackers_keyboard"), so it installs as a separate app, safely;
