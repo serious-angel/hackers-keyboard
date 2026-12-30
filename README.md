@@ -26,7 +26,7 @@ Latinoamérica), Swedish (Svenska), Tamil (தமிழ்), Thai (ไทย), T
 and Ukrainian (українська мова).
 
 To install, get **[Hacker's Keyboard](https://f-droid.org/en/packages/lu.knaff.alain.son_of_hacker/)**
-from F-Droid, plus [dictionary packs for AnySoftKeyboard](https://anysoftkeyboard.github.io/languages/). English is not available there, probably because English in built into AnysoftKeyboard, and thus it doesn't need any external dictionary for it. Fortunately, you can still find an older version at [Apkpure](https://apkpure.com/english-for-anysoftkeyboard/com.anysoftkeyboard.languagepack.mirfatif.english).
+from F-Droid, plus [dictionary packs for AnySoftKeyboard](https://anysoftkeyboard.github.io/languages/). English is not available there, probably because English is built into AnysoftKeyboard, and thus it doesn't need any external dictionary for it. Fortunately, you can still find an older version at [Apkpure](https://apkpure.com/english-for-anysoftkeyboard/com.anysoftkeyboard.languagepack.mirfatif.english).
 
 ## Additional resources ##
 

@@ -1,6 +1,6 @@
 package org.pocketworkstation.pckeyboard;
 
-import lu.knaff.alain.son_of_hacker.R;
+import org.serious_angel.hackers_keyboard.R;
 
 import android.content.SharedPreferences;
 import android.net.Uri;
@@ -22,6 +22,8 @@ import java.util.zip.ZipInputStream;
 
 public class ImportSettingsActivity extends ComponentActivity {
     private final static String TAG = "Importer";
+    private final static String LEGACY_PREFERENCES =
+        "shared_prefs/org.pocketworkstation.pckeyboard_preferences.xml";
     private ActivityResultLauncher<String[]> importLauncher;
 
     @Override
@@ -110,8 +112,9 @@ public class ImportSettingsActivity extends ComponentActivity {
                     continue;
                 }
 
-                name=name.replace("org.pocketworkstation.pckeyboard",
-                                  "lu.knaff.alain.son_of_hacker");
+                if (name.equals(LEGACY_PREFERENCES)) {
+                    name = "shared_prefs/" + getPackageName() + "_preferences.xml";
+                }
 
                 File target = new File(dataDir, name);
                 String targetPath = target.getCanonicalPath();

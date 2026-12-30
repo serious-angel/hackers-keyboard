@@ -17,11 +17,20 @@ The APK is written to `app/build/outputs/apk/<variant>/`.
 - The Gradle cache and the debug signing key are kept in
   `~/.cache/hackerskeyboard-build` (override with `BUILD_CACHE`). Keeping the
   key means each new debug build can be installed over the previous one.
-- Debug builds use the same application ID as the official release but a
-  different key, so Android refuses to install one over the other ("App not
-  installed"). Uninstall the existing keyboard first.
-- Release builds need `app/keystore.jks` and the `SIGNING_STORE_PASSWORD`,
-  `SIGNING_KEY_ALIAS` and `SIGNING_KEY_PASSWORD` environment variables, which
-  `build.sh` passes into the container.
+- Debug and release builds share the application ID but are signed with
+  different keys, so Android refuses to install one over the other ("App not
+  installed"). Uninstall the installed one first.
+- Release builds need `app/keystore.jks` (ignored by Git) and the
+  `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS` and `SIGNING_KEY_PASSWORD`
+  environment variables, which `build.sh` passes into the container. The
+  keystore can be created once with the image's `keytool`:
+
+  ```sh
+  docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD/app:/out" -w /out \
+      hackerskeyboard-build keytool -genkeypair -keystore keystore.jks \
+      -alias release -keyalg RSA -keysize 4096 -validity 10000
+  ```
+
+  Keep it backed up, as every update must be signed with the same key.
 - When `compileSdkVersion` or the Android Gradle Plugin changes, update the
   version arguments at the top of the `Dockerfile`.

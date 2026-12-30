@@ -3,7 +3,7 @@
  */
 package org.pocketworkstation.pckeyboard;
 
-import lu.knaff.alain.son_of_hacker.R;
+import org.serious_angel.hackers_keyboard.R;
 
 import android.content.Context;
 import android.preference.ListPreference;
