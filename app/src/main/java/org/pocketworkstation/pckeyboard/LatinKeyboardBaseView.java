@@ -1253,9 +1253,11 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         //Log.i(TAG, "showKey() for " + this);
         // Should not draw hint icon in key preview
         Drawable icon = key.icon;
-        if (icon != null && !shouldDrawLabelAndIcon(key)) {
-            mPreviewText.setCompoundDrawables(null, null, null,
-                    key.iconPreview != null ? key.iconPreview : icon);
+        final boolean showIcon = icon != null && !shouldDrawLabelAndIcon(key);
+        final Drawable previewIcon = showIcon
+                ? (key.iconPreview != null ? key.iconPreview : icon) : null;
+        if (showIcon) {
+            mPreviewText.setCompoundDrawables(null, null, null, previewIcon);
             mPreviewText.setText(null);
         } else {
             mPreviewText.setCompoundDrawables(null, null, null, null);
@@ -1268,11 +1270,32 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
                 mPreviewText.setTypeface(mKeyTextStyle);
             }
         }
+        // Set the preview background state.
+        // Retrieve and cache the popup keyboard if any.
+        boolean hasPopup = (getLongPressKeyboard(key) != null);
+        // Set background manually, the StateListDrawable doesn't work.
+        Drawable previewBackground = getResources().getDrawable(hasPopup
+                ? R.drawable.keyboard_key_feedback_more_background
+                : R.drawable.keyboard_key_feedback_background);
+        // Also resets the bottom padding set for a previous icon.
+        mPreviewText.setBackgroundDrawable(previewBackground);
         mPreviewText.measure(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
                 MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
         int popupWidth = Math.max(mPreviewText.getMeasuredWidth(), key.width
                 + mPreviewText.getPaddingLeft() + mPreviewText.getPaddingRight());
-        final int popupHeight = mPreviewHeight;
+        // Large fonts and font scales may need more than mPreviewHeight for a label.
+        // Icons always fit, and their measured height includes an empty text line.
+        final int popupHeight = showIcon ? mPreviewHeight
+                : Math.max(mPreviewHeight, mPreviewText.getMeasuredHeight());
+        if (showIcon) {
+            // TextView draws a bottom compound drawable right above the bottom padding.
+            // The frame has even transparent margins but a larger bottom padding, so set
+            // the bottom padding to center the icon in the whole bubble.
+            Rect padding = new Rect();
+            previewBackground.getPadding(padding);
+            mPreviewText.setPadding(padding.left, padding.top, padding.right,
+                    Math.max(0, (popupHeight - previewIcon.getBounds().height()) / 2));
+        }
         LayoutParams lp = mPreviewText.getLayoutParams();
         if (lp != null) {
             lp.width = popupWidth;
@@ -1283,25 +1306,25 @@ public class LatinKeyboardBaseView extends View implements PointerTracker.UIProx
         int popupPreviewY = key.y - popupHeight + mPreviewOffset;
 
         mHandler.cancelDismissPreview();
+        // Query the offset for every preview, as the keyboard moves within its window
+        // when the candidate strip is shown or hidden.
         if (mOffsetInWindow == null) {
             mOffsetInWindow = new int[2];
-            getLocationInWindow(mOffsetInWindow);
-            mOffsetInWindow[0] += mPopupPreviewOffsetX; // Offset may be zero
-            mOffsetInWindow[1] += mPopupPreviewOffsetY; // Offset may be zero
-            int[] windowLocation = new int[2];
-            getLocationOnScreen(windowLocation);
-            mWindowY = windowLocation[1];
         }
-        // Set the preview background state.
-        // Retrieve and cache the popup keyboard if any.
-        boolean hasPopup = (getLongPressKeyboard(key) != null);
-        // Set background manually, the StateListDrawable doesn't work.
-        mPreviewText.setBackgroundDrawable(getResources().getDrawable(hasPopup ? R.drawable.keyboard_key_feedback_more_background : R.drawable.keyboard_key_feedback_background));
+        getLocationInWindow(mOffsetInWindow);
+        mOffsetInWindow[0] += mPopupPreviewOffsetX; // Offset may be zero
+        mOffsetInWindow[1] += mPopupPreviewOffsetY; // Offset may be zero
+        int[] windowLocation = new int[2];
+        getLocationOnScreen(windowLocation);
+        mWindowY = windowLocation[1];
         popupPreviewX += mOffsetInWindow[0];
         popupPreviewY += mOffsetInWindow[1];
 
-        // If the popup cannot be shown above the key, put it on the side
-        if (popupPreviewY + mWindowY < 0) {
+        // If the popup cannot be shown above the key, put it on the side. With clipping
+        // enabled, the window manager moves a popup that does not fit in the keyboard
+        // window down over the key.
+        final int minPopupPreviewY = mPreviewPopup.isClippingEnabled() ? 0 : -mWindowY;
+        if (popupPreviewY < minPopupPreviewY) {
             // If the key you're pressing is on the left side of the keyboard, show the popup on
             // the right, offset by enough to see at least one key to the left/right.
             if (key.x + key.width <= getWidth() / 2) {
