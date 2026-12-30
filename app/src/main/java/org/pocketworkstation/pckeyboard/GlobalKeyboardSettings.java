@@ -56,6 +56,10 @@ public final class GlobalKeyboardSettings {
     public boolean capsLock = true;
     public boolean shiftLockModifiers = false;
     //
+    // Read by KeyboardSwitcher
+    public boolean showWebTabKey = true;
+    public boolean showImSmileyKey = true;
+    //
     // Read by LatinKeyboardBaseView
     public float labelScalePref = 1.0f;
     //
@@ -139,6 +143,18 @@ public final class GlobalKeyboardSettings {
             public void set(String val) { sendSlideKeys = Integer.valueOf(val); }
             public String getDefault() { return "0"; }
             public int getFlags() { return FLAG_PREF_NONE; }
+        });
+
+        addBooleanPref("pref_web_tab_key", new BooleanPref() {
+            public void set(boolean val) { showWebTabKey = val; }
+            public boolean getDefault() { return res.getBoolean(R.bool.default_web_tab_key); }
+            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
+        });
+
+        addBooleanPref("pref_im_smiley_key", new BooleanPref() {
+            public void set(boolean val) { showImSmileyKey = val; }
+            public boolean getDefault() { return res.getBoolean(R.bool.default_im_smiley_key); }
+            public int getFlags() { return FLAG_PREF_RESET_KEYBOARDS; }
         });
 
         addBooleanPref("pref_touch_pos", new BooleanPref() {

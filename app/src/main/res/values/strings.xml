@@ -74,6 +74,11 @@
 
     <!-- Option to show/hide the settings key -->
     <string name="prefs_settings_key">Show settings key</string>
+    <!-- Options to show/hide the Tab and smiley keys on the Space row of the 4-row layout -->
+    <string name="title_web_tab_key">Tab key in browser fields</string>
+    <string name="summary_web_tab_key">Show a Tab key next to Space in web page text fields (4-row layout)</string>
+    <string name="title_im_smiley_key">Smiley key in message fields</string>
+    <string name="summary_im_smiley_key">Show a smiley key instead of Enter in short message fields (4-row layout)</string>
     <!-- Array of the settings key mode values -->
     <string-array name="settings_key_modes_values" translatable="false">
         <item>@string/settings_key_mode_auto</item>

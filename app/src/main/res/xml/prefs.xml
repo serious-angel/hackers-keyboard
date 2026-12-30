@@ -95,6 +95,22 @@
             android:defaultValue="@string/settings_key_mode_auto"
             />
 
+    <CheckBoxPreference
+            android:key="pref_web_tab_key"
+            android:title="@string/title_web_tab_key"
+            android:summary="@string/summary_web_tab_key"
+            android:persistent="true"
+            android:defaultValue="@bool/default_web_tab_key"
+            />
+
+    <CheckBoxPreference
+            android:key="pref_im_smiley_key"
+            android:title="@string/title_im_smiley_key"
+            android:summary="@string/summary_im_smiley_key"
+            android:persistent="true"
+            android:defaultValue="@bool/default_im_smiley_key"
+            />
+
     <PreferenceScreen
             android:title="@string/language_selection_title"
             android:summary="@string/language_selection_summary">

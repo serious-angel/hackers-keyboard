@@ -386,10 +386,16 @@ public class KeyboardSwitcher implements
                     mHasSettingsKey ? KEYBOARDMODE_EMAIL_WITH_SETTINGS_KEY
                             : KEYBOARDMODE_EMAIL, true);
         case MODE_IM:
+            if (!LatinIME.sKeyboardSettings.showImSmileyKey) {
+                return getKeyboardId(MODE_TEXT, imeOptions, isSymbols);
+            }
             return new KeyboardId(keyboardRowsResId,
                     mHasSettingsKey ? KEYBOARDMODE_IM_WITH_SETTINGS_KEY
                             : KEYBOARDMODE_IM, true);
         case MODE_WEB:
+            if (!LatinIME.sKeyboardSettings.showWebTabKey) {
+                return getKeyboardId(MODE_TEXT, imeOptions, isSymbols);
+            }
             return new KeyboardId(keyboardRowsResId,
                     mHasSettingsKey ? KEYBOARDMODE_WEB_WITH_SETTINGS_KEY
                             : KEYBOARDMODE_WEB, true);
